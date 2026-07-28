@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,16,400;1,16,500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FAF9F7;color:#1A1A1C;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#C4271F;text-decoration:none}
+a:hover{color:#8F1B15;text-decoration:underline}
+</style>
+</helmet>
+
+<div style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,249,247,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6E4DF">
+  <div style="max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:0 24px;height:54px">
+    <a href="#top" style="font-weight:700;font-size:14px;letter-spacing:.06em;color:#1A1A1C;white-space:nowrap">STEWART <span style="color:#B5B2AC;font-weight:500">× Builder Funnel</span></a>
+    <nav style="display:flex;gap:18px;overflow-x:auto;white-space:nowrap;font-size:12.5px;font-weight:500;letter-spacing:.02em;scrollbar-width:none;flex:1;justify-content:flex-end">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="6">
+        <a href="{{ n.href }}" style="{{ n.style }}">{{ n.label }}</a>
+      </sc-for>
+    </nav>
+  </div>
+  <div style="height:2px;background:#EDEBE6"><div style="{{ progressStyle }}"></div></div>
+</div>
+
+<div id="top" style="height:56px"></div>
+
+<!-- HERO -->
+<header style="max-width:1060px;margin:0 auto;padding:72px 28px 0">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap">
+    <img src="uploads/stewart-logo-black.png" alt="Stewart Remodel Design Build" style="height:56px;width:auto">
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+      <div style="font-size:10.5px;letter-spacing:.16em;color:#8A877F;font-weight:600">PREPARED BY</div>
+      <img src="uploads/Builder Funnel Celebrates 15 Years logo_full color.webp" alt="Builder Funnel — celebrating 15 years" style="height:44px;width:auto">
+    </div>
+  </div>
+  <div style="margin-top:64px;max-width:820px">
+    <div style="font-size:12px;letter-spacing:.18em;font-weight:700;color:#C4271F">DIGITAL OPPORTUNITY REPORT</div>
+    <h1 style="font-size:clamp(38px,5.5vw,62px);line-height:1.04;letter-spacing:-0.025em;font-weight:700;margin:16px 0 0">Stewart has earned its reputation. Search hasn't caught up yet.</h1>
+    <p style="font-size:clamp(17px,2vw,20px);line-height:1.55;color:#4A4944;margin:24px 0 0;max-width:680px;text-wrap:pretty">How Stewart Remodeling could turn more of its established reputation into visibility, qualified remodeling inquiries, and stronger positioning in AI‑assisted homeowner research.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:#E6E4DF;border:1px solid #E6E4DF;margin-top:48px">
+    <div style="background:#FAF9F7;padding:18px 20px"><div style="font-size:10.5px;letter-spacing:.14em;color:#8A877F;font-weight:600">PREPARED FOR</div><div style="margin-top:6px;font-weight:600;font-size:15px">Stewart Remodeling</div></div>
+    <div style="background:#FAF9F7;padding:18px 20px"><div style="font-size:10.5px;letter-spacing:.14em;color:#8A877F;font-weight:600">MARKET</div><div style="margin-top:6px;font-weight:600;font-size:15px">Colorado Springs &amp; surrounding communities</div></div>
+    <div style="background:#FAF9F7;padding:18px 20px"><div style="font-size:10.5px;letter-spacing:.14em;color:#8A877F;font-weight:600">ANALYSIS DATE</div><div style="margin-top:6px;font-weight:600;font-size:15px">July 28, 2026</div></div>
+    <div style="background:#FAF9F7;padding:18px 20px"><div style="font-size:10.5px;letter-spacing:.14em;color:#8A877F;font-weight:600">EVIDENCE BASE</div><div style="margin-top:6px;font-weight:600;font-size:15px">Ahrefs SEO &amp; SERP data, public website content, public business information, competitive search results</div></div>
+  </div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:20px;font-size:12.5px;color:#6E6C66">
+    <span style="font-weight:600;letter-spacing:.08em;font-size:11px;color:#8A877F">HOW TO READ THE EVIDENCE</span>
+    <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:9px;height:9px;background:#1A1A1C;display:inline-block"></span>Verified fact</span>
+    <span style="display:inline-flex;align-items:center;gap:7px"><span style="width:9px;height:9px;border:1.5px solid #1A1A1C;box-sizing:border-box;display:inline-block"></span>Modeled Ahrefs estimate</span>
+    <span style="display:inline-flex;align-items:center;gap:7px"><span style="font-family:'Newsreader',serif;font-style:italic;font-size:14px;line-height:1">i</span>&nbsp;Strategic interpretation</span>
+  </div>
+  <p style="font-size:13px;line-height:1.6;color:#8A877F;margin:28px 0 0;max-width:720px">This is a directional assessment based on public information. It is designed to identify credible opportunities — not to replace access to analytics, lead data, sales goals, or internal business context.</p>
+</header>
+
+<!-- 01 EXECUTIVE SUMMARY -->
+<section id="sec-summary" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">01</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">EXECUTIVE SUMMARY</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">Stewart has authority, but competitors are capturing more active demand</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px 40px;margin-top:40px">
+    <sc-for list="{{ findings }}" as="f" hint-placeholder-count="4">
+      <div style="border-top:1px solid #E6E4DF;padding-top:18px">
+        <div style="font-weight:650;font-size:16.5px;line-height:1.35;text-wrap:pretty">{{ f.lede }}</div>
+        <p style="font-size:14.5px;line-height:1.6;color:#4A4944;margin:10px 0 0">{{ f.body }}</p>
+      </div>
+    </sc-for>
+  </div>
+  <div style="border:1.5px solid #1A1A1C;background:#fff;padding:28px 30px;margin-top:48px">
+    <div style="font-size:11px;letter-spacing:.16em;font-weight:700;color:#C4271F">RECOMMENDED FIRST MOVE</div>
+    <p style="font-size:clamp(17px,2vw,20px);line-height:1.5;font-weight:600;margin:12px 0 0;text-wrap:pretty">Build one connected organic growth system around the projects Stewart most wants to win.</p>
+    <p style="font-size:15px;line-height:1.6;color:#4A4944;margin:12px 0 0;max-width:800px">Start with dedicated kitchen, bathroom, whole‑home, and addition pages; strengthen them with local project proof, homeowner questions, and clear qualification paths. This addresses traditional search, AI‑assisted research, and website conversion together.</p>
+  </div>
+</section>
+
+<!-- 02 SCORECARD -->
+<section id="sec-scorecard" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">02</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">DIGITAL VISIBILITY SCORECARD</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0">Where Stewart stands today</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:680px">Six areas, assessed in plain English. These combine verified data with clearly labeled strategic interpretation — no arbitrary grades.</p>
+  <div style="margin-top:36px">
+    <sc-for list="{{ scorecard }}" as="s" hint-placeholder-count="6">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 28px;align-items:baseline;border-top:1px solid #E6E4DF;padding:16px 0">
+        <div style="display:flex;align-items:center;gap:14px;min-width:220px"><span style="font-weight:650;font-size:15.5px;flex:1">{{ s.area }}</span><span style="{{ s.pillStyle }}">{{ s.assessment }}</span></div>
+        <div style="grid-column:span 2;font-size:14.5px;line-height:1.55;color:#4A4944;min-width:260px">{{ s.note }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <p style="font-size:12.5px;color:#8A877F;margin-top:14px;line-height:1.6">Source: Ahrefs Site Explorer and the public Stewart Remodeling website. Assessments combine verified data with clearly labeled strategic interpretation.</p>
+</section>
+
+<!-- 03 CURRENT VISIBILITY -->
+<section id="sec-visibility" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">03</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">CURRENT VISIBILITY</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0">Search visibility is narrow and concentrated</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:720px">Ahrefs currently estimates only 15 US organic keywords and about 72 monthly organic visits. Those figures are <span style="border-bottom:1px dotted #8A877F;cursor:help" title="Modeled estimates from Ahrefs, an industry-standard SEO tool — not actual analytics. Used here for consistent comparison across sites.">estimates rather than analytics</span>, but they provide a consistent comparison across the sites reviewed.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#E6E4DF;border:1px solid #E6E4DF;margin-top:36px">
+    <sc-for list="{{ bigStats }}" as="b" hint-placeholder-count="4">
+      <div style="background:#fff;padding:26px 22px;text-align:center">
+        <div style="font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:1">{{ b.value }}</div>
+        <div style="font-size:11px;letter-spacing:.12em;color:#8A877F;font-weight:600;margin-top:10px">{{ b.label }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="border:1px solid #E6E4DF;background:#fff;padding:22px 26px;margin-top:36px">
+    <div style="display:flex;gap:10px;align-items:baseline"><span style="font-family:'Newsreader',serif;font-style:italic;font-size:18px;color:#C4271F">i</span><div><span style="font-weight:650">What this means:</span> <span style="font-size:15px;line-height:1.6;color:#4A4944">Stewart is not starting from zero. It already ranks on the first page for several broad remodeling terms. The vulnerability is concentration: dedicated services, locations, and project resources are not contributing enough search visibility to create a durable flow of discovery.</span></div></div>
+  </div>
+  <button onClick="{{ toggleHomepage }}" style="margin-top:28px;background:none;border:1px solid #D8D5CF;padding:11px 18px;font-family:'Archivo',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;color:#1A1A1C;display:inline-flex;align-items:center;gap:8px">{{ homepageBtnLabel }} <span style="color:#C4271F">{{ homepageBtnIcon }}</span></button>
+  <sc-if value="{{ openHomepage }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:20px">
+      <div style="font-weight:650;font-size:16px">The homepage carries most of the measurable visibility</div>
+      <sc-for list="{{ homepagePages }}" as="p" hint-placeholder-count="6">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 24px;border-top:1px solid #E6E4DF;padding:13px 0;align-items:baseline">
+          <div style="font-weight:600;font-size:14.5px">{{ p.page }}</div>
+          <div style="font-size:13.5px;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">EST. TRAFFIC&nbsp;</span>{{ p.traffic }}<span style="color:#B5B2AC">&nbsp;·&nbsp;</span><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">KEYWORDS&nbsp;</span>{{ p.keywords }}</div>
+          <div style="font-size:13.5px;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">TOP VISIBLE SEARCH&nbsp;</span>{{ p.top }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <p style="font-size:12.5px;color:#8A877F;margin-top:22px;line-height:1.6"><span style="font-weight:600">Important limitation:</span> Ahrefs traffic is modeled, not a substitute for Google Search Console or website analytics. The report uses it for relative comparison and opportunity identification.</p>
+</section>
+
+<!-- 04 COMPETITORS -->
+<section id="sec-competitors" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">04</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">COMPETITIVE POSITION</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">Weaker domains are capturing substantially more search demand</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:720px">Stewart has the strongest <span style="border-bottom:1px dotted #8A877F;cursor:help" title="Domain Rating (DR) is Ahrefs' 0–100 measure of a website's overall link authority. Higher usually means it's easier to rank.">Domain Rating</span> in this local comparison, yet the smallest search footprint. That is encouraging: the gap appears to be less about needing a famous domain and more about targeting, page coverage, and relevance.</p>
+  <div style="margin-top:40px">
+    <div style="font-size:11px;letter-spacing:.14em;font-weight:600;color:#8A877F">ESTIMATED MONTHLY ORGANIC VISITS <span style="font-weight:500;letter-spacing:.02em;text-transform:none">(Ahrefs modeled estimate)</span></div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ trafficBars }}" as="t" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:14px;align-items:center">
+          <div style="font-size:13.5px;font-weight:600;text-align:right;line-height:1.25">{{ t.name }}</div>
+          <div style="display:flex;align-items:center;gap:10px"><div style="{{ t.barStyle }}"></div><span style="font-size:13px;font-weight:650;color:#4A4944">{{ t.value }}</span></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="margin-top:44px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px">
+      <div style="font-size:11px;letter-spacing:.14em;font-weight:600;color:#8A877F">RANKING FOOTPRINT</div>
+      <div style="display:flex;gap:18px;font-size:12px;color:#6E6C66"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:#2B2B2E;display:inline-block"></span>All ranking keywords</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:#C4271F;display:inline-block"></span>Top‑3 keywords</span></div>
+    </div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:16px">
+      <sc-for list="{{ footprint }}" as="f" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:minmax(90px,160px) 1fr;gap:14px;align-items:center">
+          <div style="font-size:13.5px;font-weight:600;text-align:right;line-height:1.25">{{ f.name }}</div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;align-items:center;gap:10px"><div style="{{ f.allStyle }}"></div><span style="font-size:12.5px;color:#6E6C66">{{ f.all }}</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><div style="{{ f.topStyle }}"></div><span style="font-size:12.5px;color:#6E6C66">{{ f.top }}</span></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <button onClick="{{ toggleComp }}" style="margin-top:32px;background:none;border:1px solid #D8D5CF;padding:11px 18px;font-family:'Archivo',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;color:#1A1A1C;display:inline-flex;align-items:center;gap:8px">{{ compBtnLabel }} <span style="color:#C4271F">{{ compBtnIcon }}</span></button>
+  <sc-if value="{{ openComp }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:20px">
+      <sc-for list="{{ compTable }}" as="c" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px 20px;border-top:1px solid #E6E4DF;padding:13px 0;align-items:baseline">
+          <div style="font-weight:600;font-size:14.5px;min-width:170px">{{ c.name }}</div>
+          <div style="font-size:13.5px;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">DOMAIN RATING&nbsp;</span>{{ c.dr }}</div>
+          <div style="font-size:13.5px;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">KEYWORDS&nbsp;</span>{{ c.kw }}</div>
+          <div style="font-size:13.5px;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">TOP 3&nbsp;</span>{{ c.top3 }}</div>
+          <div style="font-size:13.5px;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">EST. TRAFFIC&nbsp;</span>{{ c.traffic }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <p style="font-size:12.5px;color:#8A877F;margin-top:22px;line-height:1.6">Source: Ahrefs Site Explorer, US database, July 28, 2026. Traffic and keyword counts are modeled estimates.</p>
+</section>
+
+<!-- 05 MISSED DEMAND -->
+<section id="sec-missed" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">05</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">MISSED DEMAND</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:780px;text-wrap:pretty">High‑value service searches are the clearest near‑term opportunity</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">People searching for a specific remodeling service are often closer to hiring than people reading a general article. Stewart has a foothold in broad remodeling terms, but competitors own more of the kitchen, bathroom, and addition searches.</p>
+  <div style="margin-top:36px">
+    <sc-for list="{{ missedTop }}" as="m" hint-placeholder-count="4">
+      <div style="border-top:1px solid #E6E4DF;padding:16px 0">
+        <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
+          <div style="font-weight:650;font-size:15.5px">“{{ m.search }}”</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#4A4944"><span><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">STEWART&nbsp;</span><span style="{{ m.posStyle }}">{{ m.stewart }}</span></span><span><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">VISIBLE COMPETITOR&nbsp;</span>{{ m.competitor }}</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:10px"><div style="flex:1;max-width:340px;height:8px;background:#EDEBE6"><div style="{{ m.volStyle }}"></div></div><span style="font-size:12.5px;color:#6E6C66">~{{ m.volume }} searches/mo <span style="color:#B5B2AC">(estimated)</span></span></div>
+        <p style="font-size:14px;line-height:1.55;color:#4A4944;margin:10px 0 0;max-width:700px">{{ m.why }}</p>
+      </div>
+    </sc-for>
+  </div>
+  <sc-if value="{{ openMissed }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <sc-for list="{{ missedRest }}" as="m" hint-placeholder-count="4">
+        <div style="border-top:1px solid #E6E4DF;padding:16px 0">
+          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline">
+            <div style="font-weight:650;font-size:15.5px">“{{ m.search }}”</div>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#4A4944"><span><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">STEWART&nbsp;</span><span style="{{ m.posStyle }}">{{ m.stewart }}</span></span><span><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">VISIBLE COMPETITOR&nbsp;</span>{{ m.competitor }}</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:10px"><div style="flex:1;max-width:340px;height:8px;background:#EDEBE6"><div style="{{ m.volStyle }}"></div></div><span style="font-size:12.5px;color:#6E6C66">~{{ m.volume }} searches/mo <span style="color:#B5B2AC">(estimated)</span></span></div>
+          <p style="font-size:14px;line-height:1.55;color:#4A4944;margin:10px 0 0;max-width:700px">{{ m.why }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <button onClick="{{ toggleMissed }}" style="margin-top:20px;background:none;border:1px solid #D8D5CF;padding:11px 18px;font-family:'Archivo',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;color:#1A1A1C;display:inline-flex;align-items:center;gap:8px">{{ missedBtnLabel }} <span style="color:#C4271F">{{ missedBtnIcon }}</span></button>
+  <div style="margin-top:44px">
+    <div style="font-weight:650;font-size:18px">Three opportunity types</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:#E6E4DF;border:1px solid #E6E4DF;margin-top:18px">
+      <sc-for list="{{ oppTypes }}" as="o" hint-placeholder-count="3">
+        <div style="background:#fff;padding:22px 24px">
+          <div style="font-size:11px;letter-spacing:.14em;font-weight:700;color:#C4271F">{{ o.type }}</div>
+          <div style="font-weight:600;font-size:14.5px;margin-top:10px">{{ o.examples }}</div>
+          <p style="font-size:13.5px;line-height:1.55;color:#4A4944;margin:8px 0 0">{{ o.response }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <p style="font-size:12.5px;color:#8A877F;margin-top:18px;line-height:1.6">Sources: Ahrefs organic keywords for Stewart and competitors; Ahrefs SERP Overview. Search volume is estimated monthly US demand and can fluctuate.</p>
+</section>
+
+<!-- 06 CONTENT AND PROOF -->
+<section id="sec-content" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">06</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">CONTENT AND PROOF</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">Stewart has strong proof, but search engines see too little of it</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">The website communicates experience well to someone who already arrives. It highlights more than 2,000 projects, four divisions, in‑house designers, a design center, client quotes, and an integrated process. The larger opportunity is turning those strengths into pages that can be discovered before the homeowner knows Stewart's name.</p>
+  <div style="margin-top:36px">
+    <div style="font-weight:650;font-size:18px">What exists today</div>
+    <sc-for list="{{ assets }}" as="a" hint-placeholder-count="5">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 28px;border-top:1px solid #E6E4DF;padding:15px 0;align-items:baseline">
+        <div><div style="font-weight:650;font-size:15px">{{ a.asset }}</div><div style="font-size:13.5px;color:#6E6C66;margin-top:4px">{{ a.strength }}</div></div>
+        <div style="grid-column:span 2;font-size:14px;line-height:1.55;color:#4A4944;min-width:260px"><span style="font-size:10.5px;letter-spacing:.1em;color:#C4271F;font-weight:700">OPPORTUNITY&nbsp;&nbsp;</span>{{ a.opportunity }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="border:1.5px solid #1A1A1C;background:#fff;padding:28px 30px;margin-top:44px">
+    <div style="font-size:11px;letter-spacing:.16em;font-weight:700;color:#C4271F">RECOMMENDED CONTENT SYSTEM</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px 32px;margin-top:18px">
+      <sc-for list="{{ contentSystem }}" as="c" hint-placeholder-count="5">
+        <div style="display:flex;gap:14px"><span style="font-weight:700;color:#C4271F;font-size:15px">{{ c.n }}</span><div><span style="font-weight:650;font-size:14.5px">{{ c.name }}:</span> <span style="font-size:14px;line-height:1.55;color:#4A4944">{{ c.desc }}</span></div></div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="background:#F1EFEB;padding:24px 28px;margin-top:24px">
+    <div style="display:flex;gap:10px;align-items:baseline"><span style="font-family:'Newsreader',serif;font-style:italic;font-size:18px;color:#C4271F">i</span><p style="font-size:14.5px;line-height:1.6;color:#4A4944;margin:0"><span style="font-weight:650;color:#1A1A1C">Missed‑opportunity example:</span> Springs Home Improvement ranks for “rebuild vs remodel” and related searches using one focused article. Ahrefs shows several of those searches trigger Google AI Overviews. Stewart already has the design‑build expertise to answer this question more credibly — but that expertise is not currently earning comparable visibility.</p></div>
+  </div>
+  <p style="font-size:12.5px;color:#8A877F;margin-top:18px;line-height:1.6">Sources: Stewart Remodeling website, blog and sitemap; Ahrefs competitor top pages and organic keywords.</p>
+</section>
+
+<!-- 07 AEO -->
+<section id="sec-aeo" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">07</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">AI SEARCH AND AEO</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">AEO begins with being the clearest credible answer</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px"><span style="border-bottom:1px dotted #8A877F;cursor:help" title="Answer Engine Optimization: making it more likely that AI assistants (ChatGPT, Google AI Overviews, Perplexity) understand, trust, and cite your company when homeowners ask questions.">Answer Engine Optimization</span> means increasing the chance that search engines and AI assistants can understand, trust, and cite a company's information. It is not a separate shortcut from SEO. Strong pages, clear answers, real expertise, consistent business information, and third‑party authority all contribute.</p>
+  <button onClick="{{ toggleAeo }}" style="margin-top:30px;background:none;border:1px solid #D8D5CF;padding:11px 18px;font-family:'Archivo',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;color:#1A1A1C;display:inline-flex;align-items:center;gap:8px">{{ aeoBtnLabel }} <span style="color:#C4271F">{{ aeoBtnIcon }}</span></button>
+  <sc-if value="{{ openAeo }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-top:20px">
+      <sc-for list="{{ aeoEvidence }}" as="e" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 28px;border-top:1px solid #E6E4DF;padding:15px 0">
+          <div><div style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">EVIDENCE</div><div style="font-weight:650;font-size:14.5px;margin-top:4px">{{ e.evidence }}</div><div style="font-size:13.5px;line-height:1.55;color:#4A4944;margin-top:6px">{{ e.finding }}</div></div>
+          <div style="grid-column:span 2;min-width:260px"><div style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">INTERPRETATION <span style="font-family:'Newsreader',serif;font-style:italic;text-transform:none;font-size:13px;color:#C4271F;letter-spacing:0">i</span></div><div style="font-size:13.5px;line-height:1.55;color:#4A4944;margin-top:4px">{{ e.interp }}</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <div style="margin-top:44px">
+    <div style="font-weight:650;font-size:18px">AEO readiness priorities</div>
+    <sc-for list="{{ aeoPriorities }}" as="p" hint-placeholder-count="5">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 28px;border-top:1px solid #E6E4DF;padding:15px 0;align-items:baseline;margin-top:2px">
+        <div style="font-weight:650;font-size:15px;min-width:160px">{{ p.priority }}</div>
+        <div style="font-size:14px;line-height:1.55;color:#4A4944">{{ p.create }}</div>
+        <div style="font-size:14px;line-height:1.55;color:#4A4944;min-width:230px"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">WHY IT MATTERS&nbsp;</span>{{ p.reason }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="background:#F1EFEB;padding:24px 28px;margin-top:32px">
+    <p style="font-size:14.5px;line-height:1.6;color:#4A4944;margin:0"><span style="font-weight:650;color:#1A1A1C">Recommended measurement upgrade:</span> Before presenting AI share of voice as a recurring KPI, enable Ahrefs Brand Radar or establish a controlled prompt‑tracking process across ChatGPT, Google AI results, and Perplexity. Until then, AEO conclusions should remain directional.</p>
+  </div>
+</section>
+
+<!-- 08 WEBSITE CONVERSION -->
+<section id="sec-website" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">08</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">WEBSITE CONVERSION</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">The site has credibility, but the next step is too broad</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">The current website gives visitors several reasons to trust Stewart. The gap is not a lack of proof. It is turning that proof into a clearer path for the right homeowner and the right project.</p>
+  <div style="margin-top:36px">
+    <sc-for list="{{ conversionRows }}" as="c" hint-placeholder-count="5">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 28px;border-top:1px solid #E6E4DF;padding:15px 0;align-items:baseline">
+        <div style="font-weight:650;font-size:15px;min-width:200px">{{ c.pattern }}</div>
+        <div style="font-size:14px;line-height:1.55;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">WHY IT MAY LIMIT INQUIRIES&nbsp;</span>{{ c.why }}</div>
+        <div style="font-size:14px;line-height:1.55;color:#4A4944;min-width:230px"><span style="font-size:10.5px;letter-spacing:.1em;color:#C4271F;font-weight:700">IMPROVEMENT&nbsp;</span>{{ c.improvement }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="margin-top:44px">
+    <div style="font-weight:650;font-size:18px">Suggested high‑value inquiry path</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px">
+      <sc-for list="{{ inquiryPath }}" as="s" hint-placeholder-count="3">
+        <div style="border:1px solid #D8D5CF;background:#fff;padding:20px 22px">
+          <div style="font-size:11px;letter-spacing:.14em;font-weight:700;color:#C4271F">STEP {{ s.n }}</div>
+          <div style="font-weight:650;font-size:15.5px;margin-top:8px">{{ s.title }}</div>
+          <p style="font-size:13.5px;line-height:1.55;color:#4A4944;margin:6px 0 0">{{ s.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="border:1px solid #E6E4DF;background:#fff;padding:22px 26px;margin-top:28px">
+    <p style="font-size:14.5px;line-height:1.6;color:#4A4944;margin:0"><span style="font-weight:650;color:#1A1A1C">The business effect:</span> Better qualification should not simply create more form submissions. It should help Stewart spend less time sorting poor‑fit inquiries and more time speaking with homeowners whose projects match the company's capabilities.</p>
+  </div>
+  <p style="font-size:12.5px;color:#8A877F;margin-top:18px;line-height:1.6">Source: Public Stewart Remodeling homepage, service navigation, calls to action, FAQ content, and inquiry form.</p>
+</section>
+
+<!-- 09 PLAN -->
+<section id="sec-plan" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">09</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">RECOMMENDED PLAN</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">Start with the pages closest to qualified revenue</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">The goal is not to publish more content for its own sake. The goal is to build a small number of authoritative paths that match the projects Stewart wants, answer the questions homeowners ask, and convert interest into a qualified conversation.</p>
+  <div style="margin-top:40px">
+    <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:11px;letter-spacing:.14em;font-weight:700;color:#C4271F">DO FIRST</span><span style="font-weight:650;font-size:18px">Establish the foundation</span></div>
+    <sc-for list="{{ planFirst }}" as="p" hint-placeholder-count="4">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 28px;border-top:1px solid #E6E4DF;padding:15px 0;align-items:baseline;margin-top:2px">
+        <div style="font-weight:650;font-size:15px">{{ p.action }}</div>
+        <div style="font-size:14px;line-height:1.55;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">PURPOSE&nbsp;</span>{{ p.purpose }}</div>
+        <div style="font-size:14px;line-height:1.55;color:#4A4944;min-width:230px"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">SUCCESS SIGNAL&nbsp;</span>{{ p.signal }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="margin-top:44px">
+    <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:11px;letter-spacing:.14em;font-weight:700;color:#C4271F">DO NEXT</span><span style="font-weight:650;font-size:18px">Expand demand capture</span></div>
+    <sc-for list="{{ planNext }}" as="p" hint-placeholder-count="4">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 28px;border-top:1px solid #E6E4DF;padding:15px 0;align-items:baseline;margin-top:2px">
+        <div style="font-weight:650;font-size:15px">{{ p.action }}</div>
+        <div style="font-size:14px;line-height:1.55;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">PURPOSE&nbsp;</span>{{ p.purpose }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="margin-top:44px">
+    <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:11px;letter-spacing:.14em;font-weight:700;color:#C4271F">MEASURE</span><span style="font-weight:650;font-size:18px">Track business outcomes, not vanity metrics</span></div>
+    <sc-for list="{{ planMeasure }}" as="p" hint-placeholder-count="4">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 28px;border-top:1px solid #E6E4DF;padding:15px 0;align-items:baseline;margin-top:2px">
+        <div style="font-size:14.5px;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">LEADING INDICATOR&nbsp;</span><span style="font-weight:650;color:#1A1A1C">{{ p.leading }}</span></div>
+        <div style="font-size:14.5px;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">BUSINESS INDICATOR&nbsp;</span>{{ p.business }}</div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- 10 VALIDATE -->
+<section id="sec-validate" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">10</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">WHAT WE WOULD VALIDATE TOGETHER</span></div>
+  <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:800px;text-wrap:pretty">The public data identifies opportunity; business context determines priority</h2>
+  <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">The analysis supports a clear direction, but it cannot determine the best investment sequence without Stewart's internal goals. A working conversation should validate the following before implementation.</p>
+  <div style="margin-top:36px">
+    <sc-for list="{{ validateQs }}" as="q" hint-placeholder-count="6">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 32px;border-top:1px solid #E6E4DF;padding:15px 0;align-items:baseline">
+        <div style="font-weight:650;font-size:15px">{{ q.q }}</div>
+        <div style="font-size:14px;line-height:1.55;color:#4A4944"><span style="font-size:10.5px;letter-spacing:.1em;color:#8A877F;font-weight:600">WHY IT CHANGES THE PLAN&nbsp;</span>{{ q.why }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="margin-top:44px">
+    <div style="font-weight:650;font-size:18px">Caveats and assumptions</div>
+    <div style="border:1px solid #E6E4DF;background:#fff;padding:8px 26px;margin-top:16px">
+      <sc-for list="{{ caveats }}" as="c" hint-placeholder-count="5">
+        <p style="font-size:14px;line-height:1.6;color:#4A4944;margin:14px 0;border-bottom:none">{{ c }}</p>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- 11 NEXT CONVERSATION -->
+<section id="sec-next" style="max-width:1060px;margin:64px auto 0;padding:0 28px 80px">
+  <div style="background:#141416;color:#F5F4F1;padding:clamp(36px,6vw,64px)">
+    <div style="font-size:11px;letter-spacing:.16em;font-weight:700;color:#E8483F">RECOMMENDED NEXT CONVERSATION</div>
+    <h2 style="font-size:clamp(26px,3.6vw,38px);line-height:1.15;letter-spacing:-0.02em;font-weight:700;margin:16px 0 0;max-width:720px;text-wrap:pretty">Which of these opportunities fit the projects Stewart actually wants?</h2>
+    <p style="font-size:15.5px;line-height:1.65;color:#C9C7C1;margin:18px 0 0;max-width:680px">A short working session to review Stewart's ideal project mix, current capacity, lead sources, and growth priorities. From there, the opportunities in this report can be narrowed into the small number of initiatives most likely to support the business — matched to your goals, capacity, ideal projects, and service area. No commitment implied.</p>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:32px">
+      <a href="{{ bookingHref }}" style="background:#C4271F;color:#fff;padding:14px 26px;font-weight:650;font-size:15px;display:inline-block;text-decoration:none">Book a 30‑minute conversation</a>
+      <span style="font-size:14px;color:#8F8D87">or simply reply to the email this report arrived with.</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;margin-top:40px;border-top:1px solid #2C2C2F;padding-top:24px">
+      <div style="width:44px;height:44px;border-radius:50%;background:#2C2C2F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#8F8D87">BF</div>
+      <div><div style="font-weight:650;font-size:14.5px">The Builder Funnel team</div><div style="font-size:13px;color:#8F8D87">Digital growth specialists for remodelers &amp; custom builders · 15 years of service</div></div>
+    </div>
+  </div>
+  <p style="font-size:12px;line-height:1.7;color:#8A877F;margin:28px 0 0;max-width:900px"><span style="font-weight:600">Primary sources:</span> Ahrefs Site Explorer metrics, domain ratings, organic keywords, top pages, competitor data, and SERP Overview collected July 28, 2026; Stewart Remodeling public website, blog, sitemap, service pages, and BBB profile. Competitor domains reviewed: springshomeimprovement.com, southernmesallc.com, and bjcontractors.com.</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;expandAll&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Reading depth&quot;},&quot;bookingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#book-a-conversation&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Call to action&quot;}}">
+class Component extends DCLogic {
+  state = { progress: 0, active: '', open: {} };
+  componentDidMount() {
+    this._onScroll = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      let active = '';
+      for (const id of this._secIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) active = id;
+      }
+      if (Math.abs(progress - this.state.progress) > 0.002 || active !== this.state.active) this.setState({ progress, active });
+    };
+    this._secIds = ['sec-summary','sec-scorecard','sec-visibility','sec-competitors','sec-missed','sec-content','sec-aeo','sec-website','sec-plan','sec-validate','sec-next'];
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  componentWillUnmount() { window.removeEventListener('scroll', this._onScroll); }
+  toggle(k) { this.setState(s => ({ open: { ...s.open, [k]: !s.open[k] } })); }
+  renderVals() {
+    const expandAll = this.props.expandAll ?? false;
+    const isOpen = k => expandAll || !!this.state.open[k];
+    const pill = (bg, fg) => `font-size:11px;letter-spacing:.1em;font-weight:700;padding:4px 10px;background:${bg};color:${fg};white-space:nowrap`;
+    const pills = { Strong: pill('#E4EFE7','#1E6B3F'), Opportunity: pill('#FBE9E7','#C4271F'), Developing: pill('#F5EDDA','#8A6A14') };
+    const bar = (v, max, color, h) => `height:${h}px;background:${color};width:${(v / max * 100).toFixed(1)}%;min-width:2px;transition:width 1s cubic-bezier(.2,.7,.3,1)`;
+
+    const navDefs = [['sec-summary','Summary'],['sec-scorecard','Scorecard'],['sec-visibility','Visibility'],['sec-competitors','Competitors'],['sec-missed','Missed demand'],['sec-content','Content'],['sec-aeo','AI search'],['sec-website','Website'],['sec-plan','Plan'],['sec-next','Next steps']];
+    const navItems = navDefs.map(([id, label]) => ({ href: '#' + id, label, style: `color:${this.state.active === id ? '#C4271F' : '#4A4944'};padding:4px 0` }));
+
+    const missedData = [
+      { search: 'home remodeling colorado springs', volume: 200, stewart: 'Position 17', ranks: true, competitor: 'Springs Home: 2', why: 'Large, high-intent category term.' },
+      { search: 'colorado springs home remodeling', volume: 200, stewart: 'Position 11', ranks: true, competitor: 'Springs Home: 3', why: 'Close to page one, making this a practical improvement target.' },
+      { search: 'bathroom remodel colorado springs', volume: 400, stewart: 'Not in Ahrefs set', ranks: false, competitor: 'B&J: 4', why: 'Strong local demand with high advertiser competition.' },
+      { search: 'bathroom remodeling colorado springs', volume: 200, stewart: 'Not in Ahrefs set', ranks: false, competitor: 'B&J: 2', why: 'Direct service search tied to an existing Stewart offering.' },
+      { search: 'kitchen remodeling colorado springs', volume: 150, stewart: 'Not in Ahrefs set', ranks: false, competitor: 'B&J: 9', why: 'Stewart has a kitchen page, but it is not visible for the primary local term.' },
+      { search: 'kitchen renovation colorado springs', volume: 150, stewart: 'Not in Ahrefs set', ranks: false, competitor: 'B&J: 7', why: 'Alternative language homeowners use for the same need.' },
+      { search: 'home additions colorado springs', volume: 100, stewart: 'Position 8', ranks: true, competitor: 'Springs Home: 1', why: 'An existing page already ranks and could be strengthened.' },
+      { search: 'whole home remodel colorado', volume: 150, stewart: 'Not in Ahrefs set', ranks: false, competitor: 'Springs Home: 3', why: 'Supports larger, higher-value projects.' }
+    ].map(m => ({ ...m, posStyle: m.ranks ? 'font-weight:650;color:#1A1A1C' : 'font-weight:650;color:#C4271F', volStyle: bar(m.volume, 400, '#2B2B2E', 8) }));
+
+    const comp = [
+      { name: 'Stewart Remodeling', dr: '20.0', kw: 15, top3: 1, traffic: 72, me: true },
+      { name: 'Springs Home Improvement', dr: '14.0', kw: 50, top3: 12, traffic: 405 },
+      { name: 'Southern Mesa', dr: '4.3', kw: 61, top3: 24, traffic: 309 },
+      { name: 'B&J Contractors', dr: '1.4', kw: 21, top3: 7, traffic: 296 }
+    ];
+    const trafficBars = [...comp].sort((a, b) => b.traffic - a.traffic).map(c => ({ name: c.name, value: c.traffic, barStyle: bar(c.traffic, 405, c.me ? '#C4271F' : '#2B2B2E', 22) + ';flex:0 0 auto;max-width:calc(100% - 60px);width:' + (c.traffic / 405 * 85).toFixed(1) + '%' }));
+    const footprint = comp.map(c => ({ name: c.name, all: c.kw + ' keywords', top: c.top3 + ' in top 3', allStyle: bar(c.kw, 61, '#2B2B2E', 14) + ';width:' + (c.kw / 61 * 70).toFixed(1) + '%', topStyle: bar(c.top3, 61, '#C4271F', 14) + ';width:' + (c.top3 / 61 * 70).toFixed(1) + '%' }));
+
+    return {
+      progressStyle: `height:2px;background:#C4271F;width:${(this.state.progress * 100).toFixed(2)}%;transition:width .15s linear`,
+      navItems,
+      bookingHref: this.props.bookingUrl ?? '#book-a-conversation',
+      findings: [
+        { lede: 'The brand has a stronger foundation than its visibility suggests.', body: "Stewart has operated since 1999, reports more than 2,000 completed projects, and holds an Ahrefs Domain Rating of 20. That authority is not translating into broad search coverage." },
+        { lede: 'Competitors are winning more searches with weaker domains.', body: "Three local competitors reviewed have lower Domain Ratings, yet each receives roughly four to six times Stewart's estimated organic traffic." },
+        { lede: 'The biggest missed opportunity is service-level demand.', body: 'Stewart appears for general remodeling searches, but Ahrefs shows little or no measurable visibility for high-intent kitchen and bathroom searches where local competitors rank prominently.' },
+        { lede: 'AI-search readiness should grow from useful decision content.', body: "Competitors are appearing for questions such as whether to remodel or rebuild, including searches that trigger AI Overviews. Stewart's current search footprint is too narrow to build dependable visibility in that layer." }
+      ],
+      scorecard: [
+        { area: 'Brand and trust', assessment: 'Strong', note: 'Long history, visible project proof, and stronger domain authority than the local competitors reviewed.' },
+        { area: 'Organic search', assessment: 'Opportunity', note: 'Only 15 ranking US keywords and about 72 estimated monthly visits in Ahrefs.' },
+        { area: 'Service visibility', assessment: 'Opportunity', note: 'Limited measurable visibility for kitchen and bathroom demand.' },
+        { area: 'Local visibility', assessment: 'Developing', note: 'General Colorado Springs terms rank, but competitors lead important service searches.' },
+        { area: 'AEO readiness', assessment: 'Developing', note: 'Useful FAQs exist, but the search footprint and question coverage remain narrow.' },
+        { area: 'Conversion path', assessment: 'Developing', note: 'Strong credibility, but broad calls to action do not consistently qualify high-value projects.' }
+      ].map(s => ({ ...s, pillStyle: pills[s.assessment] })),
+      bigStats: [
+        { value: '15', label: 'US ORGANIC KEYWORDS' },
+        { value: '1', label: 'KEYWORD IN TOP 3' },
+        { value: '~72', label: 'EST. MONTHLY ORGANIC VISITS' },
+        { value: '20', label: 'DOMAIN RATING' }
+      ],
+      homepagePages: [
+        { page: 'Main homepage', traffic: 47, keywords: 10, top: 'remodel colorado springs, position 5' },
+        { page: 'www homepage variant', traffic: 6, keywords: 1, top: 'home remodeling colorado springs co, position 6' },
+        { page: 'Kitchen remodeling', traffic: 8, keywords: 1, top: 'stewart kitchen, position 1' },
+        { page: 'Whole-home and additions', traffic: 5, keywords: 1, top: 'home additions colorado springs, position 8' },
+        { page: 'Fireplace subdomain', traffic: 5, keywords: 1, top: 'regency gas stove, position 4' },
+        { page: 'Home theater', traffic: 1, keywords: 1, top: 'home theater colorado springs, position 7' }
+      ],
+      openHomepage: isOpen('homepage'),
+      toggleHomepage: () => this.toggle('homepage'),
+      homepageBtnLabel: isOpen('homepage') ? 'Hide page-by-page detail' : 'See which pages carry the visibility',
+      homepageBtnIcon: isOpen('homepage') ? '–' : '+',
+      trafficBars, footprint,
+      compTable: comp,
+      openComp: isOpen('comp'),
+      toggleComp: () => this.toggle('comp'),
+      compBtnLabel: isOpen('comp') ? 'Hide the full comparison table' : 'See the full comparison table',
+      compBtnIcon: isOpen('comp') ? '–' : '+',
+      missedTop: missedData.slice(0, 4),
+      missedRest: missedData.slice(4),
+      openMissed: isOpen('missed'),
+      toggleMissed: () => this.toggle('missed'),
+      missedBtnLabel: isOpen('missed') ? 'Show fewer searches' : 'See all 8 tracked searches',
+      missedBtnIcon: isOpen('missed') ? '–' : '+',
+      oppTypes: [
+        { type: 'NEAR PAGE ONE', examples: 'Home remodeling and home additions', response: 'Improve the existing page, internal links, proof, and search intent alignment.' },
+        { type: 'SERVICE GAP', examples: 'Kitchen and bathroom remodeling', response: 'Rebuild service pages around local demand, decision questions, and project evidence.' },
+        { type: 'MARKET EXPANSION', examples: 'Whole-home remodeling and priority communities', response: 'Create focused pages only where Stewart genuinely wants and can serve the work.' }
+      ],
+      assets: [
+        { asset: 'Project galleries', strength: 'Visual proof across several project types', opportunity: 'Add detailed stories covering homeowner goals, scope, location, constraints, process, and outcome.' },
+        { asset: 'Client testimonials', strength: 'Strong trust signals and repeat-client language', opportunity: 'Connect each testimonial to a relevant project or service rather than keeping proof generic.' },
+        { asset: 'Blog library', strength: 'Active content covering trends, ROI, and design-build', opportunity: 'Prioritize questions tied to decisions, budgets, timelines, and project fit.' },
+        { asset: 'Service pages', strength: 'Core offerings are represented', opportunity: 'Align each page to the actual phrases homeowners use and add local proof.' },
+        { asset: 'FAQs', strength: 'Useful basic process answers', opportunity: 'Expand into concise, citable answers that address high-value homeowner questions.' }
+      ],
+      contentSystem: [
+        { n: '1', name: 'Service hub', desc: 'One clear page for each project type Stewart wants to grow.' },
+        { n: '2', name: 'Project evidence', desc: 'Multiple detailed examples connected to each service.' },
+        { n: '3', name: 'Decision resources', desc: 'Cost, timeline, process, remodel-versus-rebuild, and contractor-selection guidance.' },
+        { n: '4', name: 'Local relevance', desc: 'Real service-area experience, permitting context, housing conditions, and neighborhood-specific proof where supportable.' },
+        { n: '5', name: 'Conversion path', desc: "A next step matched to the reader's stage, from exploring to ready for a consultation." }
+      ],
+      aeoEvidence: [
+        { evidence: 'Stewart keyword set', finding: "None of Stewart's 15 tracked ranking keywords showed an AI Overview in the returned Ahrefs feature set.", interp: 'This does not prove zero AI visibility. It shows the current organic footprint offers limited measured exposure to AI-triggering searches.' },
+        { evidence: 'Competitor content', finding: 'Springs Home ranks for remodel-versus-rebuild searches where Ahrefs reports AI Overviews.', interp: 'Decision-focused educational content can participate in the answer layer before a homeowner chooses a contractor.' },
+        { evidence: 'Question features', finding: 'Many high-value local remodeling searches include People Also Ask-style questions.', interp: 'Pages should answer the questions homeowners ask before contacting a company.' },
+        { evidence: 'Brand Radar', finding: 'The connected Ahrefs subscription does not include Brand Radar datasets.', interp: 'Direct ChatGPT, Perplexity, and Google AI share-of-voice measurement remains an open data requirement.' }
+      ],
+      openAeo: isOpen('aeo'),
+      toggleAeo: () => this.toggle('aeo'),
+      aeoBtnLabel: isOpen('aeo') ? 'Hide the Ahrefs evidence' : 'What the Ahrefs evidence shows',
+      aeoBtnIcon: isOpen('aeo') ? '–' : '+',
+      aeoPriorities: [
+        { priority: 'Clear answers', create: 'Short, direct responses to cost, timeline, process, permits, design-build, and project-fit questions.', reason: 'AI systems need extractable answers, and homeowners need clarity.' },
+        { priority: 'Original experience', create: 'Project examples, local constraints, before-and-after decisions, and expert commentary.', reason: 'Unique evidence is more useful than generic remodeling advice.' },
+        { priority: 'Entity consistency', create: 'Consistent company name, service areas, leadership, services, credentials, and contact details.', reason: 'Consistency helps machines and people confirm they found the right company.' },
+        { priority: 'Third-party validation', create: 'Relevant local links, memberships, awards, reviews, and citations.', reason: "Independent references strengthen trust beyond Stewart's own website." },
+        { priority: 'Structured pages', create: 'Descriptive headings, FAQs where useful, internal links, and appropriate structured data.', reason: 'Good structure makes information easier to interpret and reuse.' }
+      ],
+      conversionRows: [
+        { pattern: 'Four divisions share the primary message', why: 'Visitors must decide whether Stewart is primarily a remodeler, builder, exterior company, or fireplace provider.', improvement: 'Create distinct paths and prioritize the divisions tied to current growth goals.' },
+        { pattern: "Broad 'Call for Estimate' action", why: 'A high-value design-build project usually requires more context than a price request.', improvement: 'Use a project consultation path that sets expectations and captures fit.' },
+        { pattern: 'Strong proof is separated from service decisions', why: 'Visitors may see attractive work without understanding whether Stewart has solved a problem like theirs.', improvement: 'Connect service pages to relevant project stories, testimonials, and process details.' },
+        { pattern: 'Inquiry form captures limited qualification', why: 'The current form may require follow-up before the team understands project type, timing, and readiness.', improvement: 'Ask only the essential questions needed to route and prepare for the conversation.' },
+        { pattern: 'Content CTAs are generic', why: 'Educational visitors may not be ready to request an estimate immediately.', improvement: 'Offer a softer next step such as a planning guide, project-fit conversation, or related case study.' }
+      ],
+      inquiryPath: [
+        { n: '1', title: 'Show relevant proof', desc: 'Connect visitors to project stories, testimonials, and process details that match their kind of project.' },
+        { n: '2', title: 'Establish fit', desc: 'Location, timing, scope, and approximate investment readiness.' },
+        { n: '3', title: 'Book next step', desc: 'Set a consultation with the right expectations and context.' }
+      ],
+      planFirst: [
+        { action: 'Confirm ideal project mix, service area, capacity, and minimum project fit', purpose: 'Ensures marketing growth supports the right work.', signal: 'Leadership agrees on the projects and locations to prioritize.' },
+        { action: 'Rebuild kitchen and bathroom service pages around local intent', purpose: 'Addresses the largest visible service gaps.', signal: 'Pages begin ranking for non-branded local terms and generate qualified visits.' },
+        { action: 'Strengthen whole-home and additions pages', purpose: 'Builds on terms already ranking near or on page one.', signal: 'Movement toward the top three for priority searches.' },
+        { action: 'Create a repeatable project case-study template', purpose: 'Turns existing proof into searchable, sales-ready evidence.', signal: 'Every priority service has multiple relevant project stories.' }
+      ],
+      planNext: [
+        { action: 'Publish decision content around cost, timing, permits, design-build, and remodel-versus-rebuild', purpose: 'Supports SEO, AEO, and sales education with the same assets.' },
+        { action: 'Build original pages for priority communities only where Stewart has genuine experience', purpose: 'Expands local relevance without creating thin or repetitive location pages.' },
+        { action: 'Improve internal linking between services, projects, FAQs, and related articles', purpose: 'Helps homeowners and search engines understand the most important pages.' },
+        { action: 'Pursue relevant local and industry citations', purpose: "Uses Stewart's real history and credentials to strengthen independent authority." }
+      ],
+      planMeasure: [
+        { leading: 'Priority keyword movement and non-branded impressions', business: 'Qualified inquiries by service and location' },
+        { leading: 'Organic visits to service and project pages', business: 'Discovery calls and opportunities attributed to organic discovery' },
+        { leading: 'Visibility in AI-triggering searches and tracked prompts', business: 'Sales conversations where educational content influenced trust' },
+        { leading: 'Conversion rate by landing page', business: 'Close rate and average project quality from organic leads' }
+      ],
+      validateQs: [
+        { q: 'Which project types and minimum project sizes are most valuable?', why: 'Search demand should be filtered through profitability and operational fit.' },
+        { q: 'Which communities does Stewart most want to serve?', why: 'Location growth should follow capacity and ideal-client density, not search volume alone.' },
+        { q: 'How full is the production calendar over the next 6 to 12 months?', why: "Marketing pace should match the team's ability to sell and deliver." },
+        { q: 'Which pages and lead sources currently generate the best opportunities?', why: 'Analytics and CRM evidence may change the order of recommendations.' },
+        { q: 'How does Stewart define a qualified inquiry?', why: 'The website path and reporting should optimize for quality, not raw form volume.' },
+        { q: 'Who owns review generation, project documentation, and expert input?', why: 'Consistent evidence creation requires a workable internal process.' }
+      ],
+      caveats: [
+        'Ahrefs figures are estimates and should be reconciled with Google Search Console, analytics, call tracking, and CRM data.',
+        'Search volumes are US monthly estimates, not guaranteed local clicks or leads.',
+        'Not appearing in the returned Ahrefs keyword set does not prove a page never ranks. It means Ahrefs did not report visibility in the reviewed dataset.',
+        'Direct ChatGPT, Perplexity, and Google AI share-of-voice data was unavailable because the connected Ahrefs account does not include Brand Radar.',
+        'Recommendations are directional and do not promise a specific traffic, lead, or revenue outcome.'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
