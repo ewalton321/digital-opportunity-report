@@ -17,6 +17,17 @@ body{margin:0;background:#FAF9F7;color:#1A1A1C;font-family:'Archivo',sans-serif;
 a{color:#C4271F;text-decoration:none}
 a:hover{color:#8F1B15;text-decoration:underline}
 </style>
+<template id="__bundler_thumbnail" data-bg-color="#FAF9F7">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#FAF9F7"></rect>
+    <rect x="360" y="270" width="180" height="180" fill="#C4271F"></rect>
+    <rect x="570" y="270" width="270" height="34" fill="#1A1A1C"></rect>
+    <rect x="570" y="330" width="200" height="18" fill="#8A877F"></rect>
+    <rect x="570" y="366" width="240" height="18" fill="#8A877F"></rect>
+    <rect x="570" y="402" width="160" height="18" fill="#8A877F"></rect>
+    <rect x="360" y="490" width="480" height="6" fill="#C4271F"></rect>
+  </svg>
+</template>
 </helmet>
 
 <div style="position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(250,249,247,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6E4DF">
@@ -62,6 +73,45 @@ a:hover{color:#8F1B15;text-decoration:underline}
   <p style="font-size:13px;line-height:1.6;color:#8A877F;margin:28px 0 0;max-width:720px">This is a directional assessment based on public information. It is designed to identify credible opportunities — not to replace access to analytics, lead data, sales goals, or internal business context.</p>
 </header>
 
+<!-- TLDR / TOP 3 ACTIONS -->
+<section style="max-width:1060px;margin:72px auto 0;padding:0 28px">
+  <div style="background:#141416;color:#F5F4F1;padding:clamp(28px,4.5vw,44px)">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+      <div style="font-size:11px;letter-spacing:.16em;font-weight:700;color:#E8483F">TL;DR — YOUR TOP 3 ACTIONS TO GROW</div>
+      <div style="font-size:12.5px;color:#8F8D87">Low effort, high value. Everything below is the evidence.</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 28px;margin-top:22px">
+      <sc-for list="{{ topActions }}" as="t" hint-placeholder-count="3">
+        <div style="border-top:1px solid #2C2C2F;padding-top:16px">
+          <div style="display:flex;align-items:baseline;gap:10px"><span style="font-weight:700;color:#E8483F;font-size:16px">{{ t.n }}</span><span style="font-weight:650;font-size:16px;line-height:1.3">{{ t.title }}</span></div>
+          <p style="font-size:14px;line-height:1.55;color:#C9C7C1;margin:8px 0 0">{{ t.desc }}</p>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:26px;border-top:1px solid #2C2C2F;padding-top:20px">
+      <span style="font-size:14.5px;color:#C9C7C1">Do these, and when the inquiries start looking different —</span>
+      <a href="{{ bookingHref }}" style="background:#C4271F;color:#fff;padding:10px 18px;font-weight:650;font-size:13.5px;text-decoration:none">schedule a call to plan what's next</a>
+    </div>
+  </div>
+</section>
+
+<!-- FIVE PILLARS -->
+<section style="max-width:1060px;margin:56px auto 0;padding:0 28px">
+  <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
+    <div style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">HOW THIS REPORT IS ORGANIZED</div>
+    <div style="font-size:13px;color:#6E6C66">Builder Funnel looks at every remodeling business through five pillars.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#E6E4DF;border:1px solid #E6E4DF;margin-top:16px">
+    <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="5">
+      <div style="{{ p.cardStyle }}">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-weight:700;font-size:14px;letter-spacing:.04em">{{ p.name }}</span><span style="{{ p.tagStyle }}">{{ p.status }}</span></div>
+        <p style="font-size:13px;line-height:1.5;color:#4A4944;margin:8px 0 0">{{ p.desc }}</p>
+      </div>
+    </sc-for>
+  </div>
+  <p style="font-size:13px;line-height:1.6;color:#8A877F;margin:14px 0 0;max-width:760px">Public data can only see the first two pillars clearly. Nurture, Close, and Measure live inside your CRM, sales process, and reporting — which is exactly what the closing conversation is for.</p>
+</section>
+
 <!-- 01 EXECUTIVE SUMMARY -->
 <section id="sec-summary" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
   <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">01</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">EXECUTIVE SUMMARY</span></div>
@@ -99,7 +149,7 @@ a:hover{color:#8F1B15;text-decoration:underline}
 
 <!-- 03 CURRENT VISIBILITY -->
 <section id="sec-visibility" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
-  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">03</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">CURRENT VISIBILITY</span></div>
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">03</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">CURRENT VISIBILITY</span><span style="{{ pillarTag }}">ATTRACT</span></div>
   <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0">Search visibility is narrow and concentrated</h2>
   <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:720px">Ahrefs currently estimates only 15 US organic keywords and about 72 monthly organic visits. Those figures are <span style="border-bottom:1px dotted #8A877F;cursor:help" title="Modeled estimates from Ahrefs, an industry-standard SEO tool — not actual analytics. Used here for consistent comparison across sites.">estimates rather than analytics</span>, but they provide a consistent comparison across the sites reviewed.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#E6E4DF;border:1px solid #E6E4DF;margin-top:36px">
@@ -131,7 +181,7 @@ a:hover{color:#8F1B15;text-decoration:underline}
 
 <!-- 04 COMPETITORS -->
 <section id="sec-competitors" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
-  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">04</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">COMPETITIVE POSITION</span></div>
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">04</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">COMPETITIVE POSITION</span><span style="{{ pillarTag }}">ATTRACT</span></div>
   <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">Weaker domains are capturing substantially more search demand</h2>
   <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:720px">Stewart has the strongest <span style="border-bottom:1px dotted #8A877F;cursor:help" title="Domain Rating (DR) is Ahrefs' 0–100 measure of a website's overall link authority. Higher usually means it's easier to rank.">Domain Rating</span> in this local comparison, yet the smallest search footprint. That is encouraging: the gap appears to be less about needing a famous domain and more about targeting, page coverage, and relevance.</p>
   <div style="margin-top:40px">
@@ -181,7 +231,7 @@ a:hover{color:#8F1B15;text-decoration:underline}
 
 <!-- 05 MISSED DEMAND -->
 <section id="sec-missed" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
-  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">05</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">MISSED DEMAND</span></div>
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">05</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">MISSED DEMAND</span><span style="{{ pillarTag }}">ATTRACT</span></div>
   <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:780px;text-wrap:pretty">High‑value service searches are the clearest near‑term opportunity</h2>
   <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">People searching for a specific remodeling service are often closer to hiring than people reading a general article. Stewart has a foothold in broad remodeling terms, but competitors own more of the kitchen, bathroom, and addition searches.</p>
   <div style="margin-top:36px">
@@ -228,7 +278,7 @@ a:hover{color:#8F1B15;text-decoration:underline}
 
 <!-- 06 CONTENT AND PROOF -->
 <section id="sec-content" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
-  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">06</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">CONTENT AND PROOF</span></div>
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">06</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">CONTENT AND PROOF</span><span style="{{ pillarTag }}">ATTRACT</span></div>
   <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">Stewart has strong proof, but search engines see too little of it</h2>
   <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">The website communicates experience well to someone who already arrives. It highlights more than 2,000 projects, four divisions, in‑house designers, a design center, client quotes, and an integrated process. The larger opportunity is turning those strengths into pages that can be discovered before the homeowner knows Stewart's name.</p>
   <div style="margin-top:36px">
@@ -256,7 +306,7 @@ a:hover{color:#8F1B15;text-decoration:underline}
 
 <!-- 07 AEO -->
 <section id="sec-aeo" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
-  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">07</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">AI SEARCH AND AEO</span></div>
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">07</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">AI SEARCH AND AEO</span><span style="{{ pillarTag }}">ATTRACT</span></div>
   <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">AEO begins with being the clearest credible answer</h2>
   <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px"><span style="border-bottom:1px dotted #8A877F;cursor:help" title="Answer Engine Optimization: making it more likely that AI assistants (ChatGPT, Google AI Overviews, Perplexity) understand, trust, and cite your company when homeowners ask questions.">Answer Engine Optimization</span> means increasing the chance that search engines and AI assistants can understand, trust, and cite a company's information. It is not a separate shortcut from SEO. Strong pages, clear answers, real expertise, consistent business information, and third‑party authority all contribute.</p>
   <button onClick="{{ toggleAeo }}" style="margin-top:30px;background:none;border:1px solid #D8D5CF;padding:11px 18px;font-family:'Archivo',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;color:#1A1A1C;display:inline-flex;align-items:center;gap:8px">{{ aeoBtnLabel }} <span style="color:#C4271F">{{ aeoBtnIcon }}</span></button>
@@ -287,7 +337,7 @@ a:hover{color:#8F1B15;text-decoration:underline}
 
 <!-- 08 WEBSITE CONVERSION -->
 <section id="sec-website" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
-  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">08</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">WEBSITE CONVERSION</span></div>
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">08</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">WEBSITE CONVERSION</span><span style="{{ pillarTag }}">CONVERT</span></div>
   <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">The site has credibility, but the next step is too broad</h2>
   <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">The current website gives visitors several reasons to trust Stewart. The gap is not a lack of proof. It is turning that proof into a clearer path for the right homeowner and the right project.</p>
   <div style="margin-top:36px">
@@ -319,7 +369,7 @@ a:hover{color:#8F1B15;text-decoration:underline}
 
 <!-- 09 PLAN -->
 <section id="sec-plan" style="max-width:1060px;margin:0 auto;padding:96px 28px 0">
-  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">09</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">RECOMMENDED PLAN</span></div>
+  <div style="display:flex;align-items:baseline;gap:14px;border-top:2px solid #1A1A1C;padding-top:20px"><span style="font-weight:700;color:#C4271F;font-size:13px">09</span><span style="font-size:12px;letter-spacing:.16em;font-weight:600;color:#8A877F">RECOMMENDED PLAN</span><span style="{{ pillarTag }}">ATTRACT + CONVERT</span></div>
   <h2 style="font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;font-weight:700;margin:18px 0 0;max-width:760px;text-wrap:pretty">Start with the pages closest to qualified revenue</h2>
   <p style="font-size:15.5px;line-height:1.6;color:#4A4944;margin:16px 0 0;max-width:740px">The goal is not to publish more content for its own sake. The goal is to build a small number of authoritative paths that match the projects Stewart wants, answer the questions homeowners ask, and convert interest into a qualified conversation.</p>
   <div style="margin-top:40px">
@@ -448,6 +498,24 @@ class Component extends DCLogic {
       progressStyle: `height:2px;background:#C4271F;width:${(this.state.progress * 100).toFixed(2)}%;transition:width .15s linear`,
       navItems,
       bookingHref: this.props.bookingUrl ?? '#book-a-conversation',
+      pillarTag: 'font-size:10px;letter-spacing:.14em;font-weight:700;color:#C4271F;border:1px solid #EBC7C4;padding:3px 8px;white-space:nowrap',
+      topActions: [
+        { n: '1', title: 'Give kitchen & bath their own pages', desc: 'Kitchens and bathrooms are already core Stewart services — but homeowners searching for them in Colorado Springs are finding competitors instead. Dedicated pages for each service close that gap.' },
+        { n: '2', title: 'Put your 2,000+ projects to work', desc: 'Connect real project stories, photos, and client quotes to each service page, so a homeowner comparing remodelers sees proof that Stewart has done their project before.' },
+        { n: '3', title: "Replace 'Call for Estimate' with a consultation path", desc: 'A short project-fit step (location, scope, timing) turns website interest into fewer, better inquiries — less time sorting, more time with the right homeowners.' }
+      ],
+      pillars: (() => {
+        const covered = 'font-size:9.5px;letter-spacing:.12em;font-weight:700;color:#1E6B3F;background:#E4EFE7;padding:3px 7px;white-space:nowrap';
+        const conv = 'font-size:9.5px;letter-spacing:.12em;font-weight:700;color:#8A6A14;background:#F5EDDA;padding:3px 7px;white-space:nowrap';
+        const card = 'background:#fff;padding:18px 18px';
+        return [
+          { name: 'ATTRACT', status: 'IN THIS REPORT', tagStyle: covered, desc: 'How homeowners find you — search, AI answers, content, and local visibility.', cardStyle: card },
+          { name: 'CONVERT', status: 'IN THIS REPORT', tagStyle: covered, desc: 'How website visitors become qualified inquiries.', cardStyle: card },
+          { name: 'NURTURE', status: 'LET\u2019S DISCUSS', tagStyle: conv, desc: 'How leads are educated and kept warm before they\u2019re ready.', cardStyle: card },
+          { name: 'CLOSE', status: 'LET\u2019S DISCUSS', tagStyle: conv, desc: 'How conversations become signed projects.', cardStyle: card },
+          { name: 'MEASURE', status: 'LET\u2019S DISCUSS', tagStyle: conv, desc: 'How you know what\u2019s working — and what each lead source is worth.', cardStyle: card }
+        ];
+      })(),
       findings: [
         { lede: 'The brand has a stronger foundation than its visibility suggests.', body: "Stewart has operated since 1999, reports more than 2,000 completed projects, and holds an Ahrefs Domain Rating of 20. That authority is not translating into broad search coverage." },
         { lede: 'Competitors are winning more searches with weaker domains.', body: "Three local competitors reviewed have lower Domain Ratings, yet each receives roughly four to six times Stewart's estimated organic traffic." },
